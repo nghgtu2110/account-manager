@@ -30,3 +30,4 @@ pom.xml.releaseBackup
 pom.xml.tag.releaseBackup
 workspace.xml
 maven-wrapper-properties.xml
+target/

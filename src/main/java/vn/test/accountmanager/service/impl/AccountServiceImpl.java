@@ -6,6 +6,8 @@ import vn.test.accountmanager.service.AccountService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import vn.test.accountmanager.entity.Group;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -48,7 +50,14 @@ public class AccountServiceImpl implements AccountService {
     @Transactional(readOnly = true)
     public List<AccountResponseDTO> searchAccounts(String keyword, Long groupId) {
         List<AccountResponseDTO> list = new ArrayList<>();
-        list.add(new AccountResponseDTO("nguyen_van_a", "a@gmail.com", "Nguyễn Văn A", "0912345678", "MALE", List.of(1L, 2L)));
+        list.add(new AccountResponseDTO(
+            "nguyen_van_a", 
+            "a@gmail.com", 
+            "Nguyễn Văn A", 
+            "0912345678", 
+            "MALE", 
+            List.of(new Group("1", "Group 1"), new Group("2", "Group 2"))
+        ));
         return list;
     }
 }
